@@ -1,7 +1,6 @@
-## Hi! This is the document of this repo.
+## Agent architecture
 
 
-Agent architecture image 
 ![image](https://github.com/Itomigna2/Muesli-lunarlander/assets/119741210/3f93ddbb-a61a-4d7d-9940-8bc5df67e4c0)
 
 ### Draw.io link
