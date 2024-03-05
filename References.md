@@ -14,7 +14,7 @@
 
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
-[Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model(MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
+[Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
 
 [A Survey of Meta-Reinforcement Learning](https://arxiv.org/pdf/2301.08028.pdf)
 
