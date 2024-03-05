@@ -10,9 +10,9 @@
 
 [Podracer architectures for scalable Reinforcement Learning](https://arxiv.org/pdf/2104.06272.pdf)
 
-[Safe and efficient off-policy reinforcement learning(Retrace)](https://arxiv.org/pdf/1606.02647v2.pdf)
+[Safe and efficient off-policy reinforcement learning (Retrace)](https://arxiv.org/pdf/1606.02647v2.pdf)
 
-[MAXIMUM A POSTERIORI POLICY OPTIMISATION(MPO)](https://arxiv.org/pdf/1806.06920.pdf)
+[MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
 [Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model(MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
 
