@@ -1,3 +1,14 @@
+## Model card
+
+I will imitate some paper's model card on this page. Maybe it will not be perfect, but It will be helpful to understand the implementation comprehensively.
+
+It will contains model architecture detail, used techniques, system configuration, loss function, etc.
+
+WIP
+
+![image](https://github.com/Itomigna2/Muesli-lunarlander/assets/119741210/0de1275c-747a-46d7-ab33-44f37590feea)
+
+
 |제목|내용|설명|
 |------|---|---|
 |테스트1|테스트2|테스트3|
