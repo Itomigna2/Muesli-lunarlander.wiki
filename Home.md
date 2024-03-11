@@ -13,5 +13,3 @@
 [Model card](https://github.com/Itomigna2/Muesli-lunarlander/wiki/Model-Card)
 
 [References](https://github.com/Itomigna2/Muesli-lunarlander/wiki/References)
-
----
