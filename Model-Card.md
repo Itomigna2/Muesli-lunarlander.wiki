@@ -6,7 +6,14 @@ It will contains model architecture detail, used techniques, system configuratio
 
 WIP
 
+<details><summary>Sample model card of PaLM 2</summary>
+<p>
+
+### Sample model card of PaLM 2
 ![image](https://github.com/Itomigna2/Muesli-lunarlander/assets/119741210/0de1275c-747a-46d7-ab33-44f37590feea)
+
+</p>
+</details>
 
 
 |제목|내용|설명|
