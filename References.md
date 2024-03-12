@@ -12,6 +12,8 @@
 
 [Safe and efficient off-policy reinforcement learning (Retrace)](https://arxiv.org/pdf/1606.02647v2.pdf)
 
+[OFF-POLICY ACTOR-CRITIC WITH SHARED EXPERIENCE REPLAY(Replay buffer, V-trace)](https://arxiv.org/pdf/1909.11583.pdf)
+
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
 [Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
