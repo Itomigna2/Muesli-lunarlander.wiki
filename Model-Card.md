@@ -14,6 +14,8 @@ It will contains model architecture detail, used techniques, system configuratio
 </p>
 </details>
 
+---
+
 (WIP)
 
 |  | Model Summary |
@@ -24,11 +26,15 @@ It will contains model architecture detail, used techniques, system configuratio
 
 |  | Model architecture |
 |---|---|
+|| **Agent Network** |
+|| It is not official term, it means the networks to be unrolled and optimized. It includes below networks. |
 | **Representation Network** | It is the observation encoder based on CNN. (Main role: image -> hidden state) |
 | **Dynamics Network** | It infers future time step's hidden states conditioned on the selected actions(in the episode data) with LSTM. (Main role: hidden state -> hidden states in the future)|
 | **Policy Network** | It infers probability distribution related to action from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
 | **Value Network** | It infers probability distribution related to scalar value from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
 | **Reward Network** | It infers probability distribution related to scalar reward from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
+|| **Target Network** |
+|| It has same elements as agent network. It is mixture of the updated agent network's parameters priorly. It updated by exponential moving average. It is used in actor's environment interacting and learner's inference except unrolling agent network. |
 
 |  | Loss function |
 |---|---|
@@ -39,37 +45,32 @@ It will contains model architecture detail, used techniques, system configuratio
 
 |  | Replay Buffer |
 |---|---|
-| **Sampling method** | Uniform |
+| **Sampling method** | Uniform (randomly pick 1 sequence (5 transitions) per randomly selected episode)(it is empirically works but it is arbitrary and not same as paper. Maybe it will be changed after.)|
 |**Replay proportion in a batch**| Off-policy data 75% + on-policy data 25%|
 | **Capacity** | Not yet implemented |
-
-
+| **Treating frame stacking** | Add the start image (stacking_frame-1) times before the start of interacting. |
+| **Treating unroll over episode length** | Add zeros elements (unroll_step+1) times after the last of interacting.|
+| | Storing methods are quite twisted and not verified. Maybe it needs to be checked and improved. |
 
 |  | Evaluation |
 |---|---|
 | **LunarLander-v2** | Just checking cumulative returns while gathering data from agent-environment interacting |
-|**TBD**| Need to be improved |
+|| Need to be improved (Maybe it has to be averaged with more than 3 random seed with controlled randomness)|
 
-|  | Main Hyperparameters |
-|---|---|
-| **Mini-batch size** | 128 |
-| **Mini-batch size** | 128 |
 
-|  | Optimization |
-|---|---|
-| **Optimizer** | Adam |
-| **Gradient clipping** | [-1,1] |
-| **learning rate schedule** | decay to zero |
 
 |  | Techniques |
 |---|---|
 | **Categorical reparametrization** | Used for value model and reward model. (distribution <-> scalar) |
-| **Retrace** | Not yet (Target value has to be estimated by Retrace estimator but not yet implemented) |
-| **Advantage normalization** | yes |
-| **Target Network** | yes moving average update |
-| **Pop-Art** | Not yet |
-| **Stacking observations** | 4 |
-| **Min-max normalization** | used for embedding before model |
+| **Retrace** | Not yet. (Target value has to be estimated by Retrace estimator but not yet implemented) |
+| **Advantage normalization** | Yes. |
+| **Target Network** | Yes. Moving average update |
+| **Mixed prior policy** | Yes. Mixed with 0.03% uniform distribution. (Mixed with 0.3% behavior policy is not used and verified due to my lack of knowledge). The role of this is regulariser as described in the Ada paper p6.|
+| **Pop-Art** | Not yet. |
+| **Stacking observations** | Yes. |
+| **Min-max normalization** | Yes. [0,1]. It used for embedding before inference policy, value, and reward. |
+| **Vectorized environment** | Not yet. |
+| **Distributed computing(actor-learner decomposition framework)** | Not yet. |
 
 
 |  | Implementation Frameworks |
@@ -77,6 +78,18 @@ It will contains model architecture detail, used techniques, system configuratio
 | **Hardware** | Intel Xeon, NVIDIA H100 GPU |
 | **Software** | PyTorch, Python, MS nni, ...  |
 
+|  | Main Hyperparameters |
+|---|---|
+| **Mini-batch size** | 128 |
+| **Learner iteration** | 20 |
+| **Discount rate** | 0.997 |
+| **Learning rate** | 0.0003 |
+
+|  | Optimization |
+|---|---|
+| **Optimizer** | Adam |
+| **Gradient clipping** | [-1,1] |
+| **learning rate schedule** | decay to zero |
 
 |  | Model Usage & Limitations |
 |---|---|
