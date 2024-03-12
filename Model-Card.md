@@ -4,8 +4,6 @@ This is model card of this implementation.
 
 I will imitate some reference paper's model card on this page. Maybe it will not be perfect, but It will be helpful to understand the implementation comprehensively.
 
-It will contains model architecture detail, used techniques, system configuration, loss function, etc.
-
 <details><summary>Sample model card of PaLM 2</summary>
 <p>
 
@@ -15,8 +13,6 @@ It will contains model architecture detail, used techniques, system configuratio
 </details>
 
 ---
-
-(WIP)
 
 |  | Model Summary |
 |---|---|
