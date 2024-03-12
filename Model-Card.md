@@ -34,7 +34,7 @@ It will contains model architecture detail, used techniques, system configuratio
 | **Value Network** | It infers probability distribution related to scalar value from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
 | **Reward Network** | It infers probability distribution related to scalar reward from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
 || **Target Network** |
-|| It has same elements as agent network. It is mixture of the updated agent network's parameters priorly. It updated by exponential moving average. It is used in actor's environment interacting and learner's inference except unrolling agent network. |
+|| It has same elements as agent network. It is mixture of the updated agent network's parameters priorly. It is updated by exponential moving average. It is used in actor's environment interacting and learner's inference except unrolling agent network. |
 
 |  | Loss function |
 |---|---|
@@ -61,16 +61,57 @@ It will contains model architecture detail, used techniques, system configuratio
 
 |  | Techniques |
 |---|---|
-| **Categorical reparametrization** | Used for value model and reward model. (distribution <-> scalar) |
-| **Retrace** | Not yet. (Target value has to be estimated by Retrace estimator but not yet implemented) |
+| **Categorical reparametrization** | Yes. Used for value model and reward model. (distribution <-> scalar) |
 | **Advantage normalization** | Yes. |
 | **Target Network** | Yes. Moving average update |
-| **Mixed prior policy** | Yes. Mixed with 0.03% uniform distribution. (Mixed with 0.3% behavior policy is not used and verified due to my lack of knowledge). The role of this is regulariser as described in the Ada paper p6.|
-| **Pop-Art** | Not yet. |
+| **Mixed prior policy** | Yes. Mixed with 0.3% uniform distribution. (Mixed with 3% behavior policy is not used and verified due to my lack of knowledge). The role of this is regulariser as described in the Ada paper p6.|
 | **Stacking observations** | Yes. |
-| **Min-max normalization** | Yes. [0,1]. It used for embedding before inference policy, value, and reward. |
+| **Min-max normalization** | Yes. [0,1]. It is used to normalize embedding before p,v,r inference. |
+| **β-LOO action-dependent baselines** | None. |
+| **Retrace** | Not yet. (Target value has to be estimated by Retrace estimator but not yet implemented) |
 | **Vectorized environment** | Not yet. |
 | **Distributed computing(actor-learner decomposition framework)** | Not yet. |
+| **Pop-Art** | Not yet. |
+
+| | Main Hyperparameters |
+|---|---|
+| | **Following Table 5 in the Muesli paper** |
+| **Batch size** | 128 sequences |
+| **Sequence length** | 5 frames |
+| **Model unroll length K** | 4 |
+| **Replay proportion in a batch** | 75% |
+| **Replay buffer capacity** | (not implemented) ~ frames |
+| **Initial learning rate** | 3e-4 |
+| **Final learning rate** | 0 |
+| **AdamW weight decay** | 0 |
+| **Discount** | 0.997 |
+| **Target network update rate (α_target)** | 0.01 |
+| **Value loss weight** | 0.25 |
+| **Reward loss weight** | 1.0 |
+| **RETRACE estimator samples** | (not yet) |
+| **KL(π_CMPO, π) estimator samples** | None (exact KL used) |
+| **Variance moving average decay (β_var)** | 0.99 |
+| **Variance offset (ϵ_var)** | 1e-12 |
+|| **Added by this implementation** |
+|| not all, focus on the more important |
+| **Learner iteration** | 20 |
+| **resize_height** | 72 |
+| **resize_width** | 96 |
+| **hidden state resolution (of LSTM)** | 512 |
+| **mlp hidden layer width** | 128 |
+| **support size (of categorical reparametrization)** | 30 |
+| **expriment_length(for LunarLander)** | 20000 |
+| **epsilon for CEloss** | 1e-12 (it prevents NaN error due to log about zero)(not H-param optimized yet) |
+| **stacking frame** | 4 |
+
+
+
+|  | Optimization |
+|---|---|
+| **Mini-batch** | Yes. |
+| **Optimizer** | AdamW (weight_decay=0) |
+| **Gradient clipping** | [-1,1] |
+| **learning rate schedule** | decay to zero |
 
 
 |  | Implementation Frameworks |
@@ -78,18 +119,11 @@ It will contains model architecture detail, used techniques, system configuratio
 | **Hardware** | Intel Xeon, NVIDIA H100 GPU |
 | **Software** | PyTorch, Python, MS nni, ...  |
 
-|  | Main Hyperparameters |
-|---|---|
-| **Mini-batch size** | 128 |
-| **Learner iteration** | 20 |
-| **Discount rate** | 0.997 |
-| **Learning rate** | 0.0003 |
 
-|  | Optimization |
+|  | Computing resource usage|
 |---|---|
-| **Optimizer** | Adam |
-| **Gradient clipping** | [-1,1] |
-| **learning rate schedule** | decay to zero |
+| **GPU memory** | This version use 1.6GB vram per 1 experiment |
+| **CPU core**| 1 core per 1 experiment |
 
 |  | Model Usage & Limitations |
 |---|---|
