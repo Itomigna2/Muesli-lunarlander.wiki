@@ -14,6 +14,9 @@
 
 [OFF-POLICY ACTOR-CRITIC WITH SHARED EXPERIENCE REPLAY(Replay buffer, V-trace)](https://arxiv.org/pdf/1909.11583.pdf)
 
+[VALUE-AWARE IMPORTANCE WEIGHTING FOR OFF-POLICY REINFORCEMENT LEARNING(Off-policy correction)](https://proceedings.mlr.press/v232/de-asis23a/de-asis23a.pdf)
+
+
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
 [Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
