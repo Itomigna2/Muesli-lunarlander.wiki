@@ -14,6 +14,8 @@
 
 [OFF-POLICY ACTOR-CRITIC WITH SHARED EXPERIENCE REPLAY(Replay buffer, V-trace)](https://arxiv.org/pdf/1909.11583.pdf)
 
+[Understanding Multi-Step Deep Reinforcement Learning(Off-policy correction)](http://www.incompleteideas.net/papers/fernando-sutton-2019.pdf)
+
 [VALUE-AWARE IMPORTANCE WEIGHTING FOR OFF-POLICY REINFORCEMENT LEARNING(Off-policy correction)](https://proceedings.mlr.press/v232/de-asis23a/de-asis23a.pdf)
 
 
