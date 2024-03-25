@@ -18,6 +18,11 @@
 
 [VALUE-AWARE IMPORTANCE WEIGHTING FOR OFF-POLICY REINFORCEMENT LEARNING(Off-policy correction)](https://proceedings.mlr.press/v232/de-asis23a/de-asis23a.pdf)
 
+[SAMPLE EFFICIENT ACTOR-CRITIC WITH EXPERIENCE REPLAY](https://arxiv.org/pdf/1611.01224v2.pdf)
+
+[Multi-Step Reinforcement Learning:A Unifying Algorithm](https://arxiv.org/pdf/1703.01327.pdf)
+
+[Q(λ) with Off-Policy Corrections](http://www.marcgbellemare.info/static/publications/harutyunyan16qlambda.pdf)
 
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
