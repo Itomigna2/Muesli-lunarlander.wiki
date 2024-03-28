@@ -24,6 +24,8 @@
 
 [Q(λ) with Off-Policy Corrections](http://www.marcgbellemare.info/static/publications/harutyunyan16qlambda.pdf)
 
+[Distributed training using actor-critic reinforcement learning with off-policy correction factors](https://patentimages.storage.googleapis.com/bf/dd/72/09910536a61e45/US20230153617A1.pdf)
+
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
 
 [Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)](https://arxiv.org/pdf/1911.08265.pdf)
