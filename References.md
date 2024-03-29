@@ -24,6 +24,8 @@
 
 [Q(λ) with Off-Policy Corrections](http://www.marcgbellemare.info/static/publications/harutyunyan16qlambda.pdf)
 
+[NEVER GIVE UP: LEARNING DIRECTED EXPLORATION STRATEGIES](https://arxiv.org/pdf/2002.06038.pdf)
+
 [Distributed training using actor-critic reinforcement learning with off-policy correction factors](https://patentimages.storage.googleapis.com/bf/dd/72/09910536a61e45/US20230153617A1.pdf)
 
 [MAXIMUM A POSTERIORI POLICY OPTIMISATION (MPO)](https://arxiv.org/pdf/1806.06920.pdf)
