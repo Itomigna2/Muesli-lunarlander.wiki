@@ -23,7 +23,7 @@ I will imitate some reference paper's model card on this page. Maybe it will not
 |  | Model architecture |
 |---|---|
 || **Agent Network** |
-|| It is not official term, it means the networks to be unrolled and optimized. It includes below networks. |
+|| It is not official term, it means the networks to be unrolled and optimized. It includes below networks. (It is also called 'learning network', 'online network')|
 | **Representation Network** | It is the observation encoder based on CNN. (Main role: image -> hidden state) |
 | **Dynamics Network** | It infers future time step's hidden states conditioned on the selected actions(in the episode data) with LSTM. (Main role: hidden state -> hidden states in the future)|
 | **Policy Network** | It infers probability distribution related to action from hidden state. (Main role: hidden state -> distribution(softmaxed)) |
