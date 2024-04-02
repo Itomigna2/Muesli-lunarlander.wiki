@@ -120,7 +120,7 @@ I will imitate some reference paper's model card on this page. Maybe it will not
 |---|---|
 | **GPU memory** | This version use 1.6GB vram per 1 experiment |
 | **CPU core**| 1 core per 1 experiment |
-| **Main memory** | This version use approximately 10GB~100GB ram per 1 experiment (Maybe the reason is the absence of the replay buffer without capacity implementation, or some memory leakage in the code)  |
+| **Main memory** | This version use approximately 10GB~100GB ram per 1 experiment (Maybe the reason is the absence of the replay buffer capacity, or some memory leakage in the code)  |
 
 
 |  | Model Usage & Limitations |
