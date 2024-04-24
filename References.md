@@ -50,7 +50,10 @@ https://github.com/werner-duvaud/muzero-general/wiki/How-MuZero-works
 
 https://github.com/facebookresearch/torchbeast/tree/main
 
+https://github.com/ray-project/ray/tree/master/rllib/algorithms/impala
+
 https://github.com/kimiyoung/transformer-xl
 
 https://github.com/luckeciano/transformers-metarl
+
 
